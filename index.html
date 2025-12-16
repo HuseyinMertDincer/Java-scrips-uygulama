@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayı Dizisi Uygulaması</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        input[type="number"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin-right: 10px;
+            width: 150px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background-color: #ff4b2b;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #ff416c;
+        }
+        ul {
+            margin-top: 20px;
+            text-align: left;
+        }
+        li {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 6px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sayı Dizisi Uygulaması</h1>
+        <input type="number" id="numberInput" placeholder="Sayı girin">
+        <button onclick="addNumber()">Ekle</button>
+        <button onclick="sortNumbers()">Sırala ve Listele</button>
+
+        <ul id="numberList"></ul>
+    </div>
+
+    <script>
+        let numbers = [];
+
+        function addNumber() {
+            const input = document.getElementById('numberInput');
+            const value = parseFloat(input.value);
+
+            if (!isNaN(value)) {
+                numbers.push(value);
+                input.value = '';
+                displayNumbers(numbers);
+            } else {
+                alert('Lütfen geçerli bir sayı girin!');
+            }
+        }
+
+        function sortNumbers() {
+            const sorted = [...numbers].sort((a, b) => a - b);
+            displayNumbers(sorted);
+        }
+
+        function displayNumbers(arr) {
+            const list = document.getElementById('numberList');
+            list.innerHTML = '';
+            arr.forEach((num, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${index + 1}. ${num}`;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
